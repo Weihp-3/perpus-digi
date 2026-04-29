@@ -176,7 +176,6 @@ public class login extends javax.swing.JFrame {
             String role = rs.getString("role");
         
         if (pw.equals(dbpw)){
-            JOptionPane.showMessageDialog(null,"Login Berhasil Sebagai "+role);
             this.dispose();
             
             if(role.equalsIgnoreCase("admin")){

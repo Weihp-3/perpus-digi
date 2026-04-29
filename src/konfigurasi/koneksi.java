@@ -12,7 +12,7 @@ import java.sql.SQLException;
 public class koneksi {
     public static Connection getConnection() {
         Connection conn = null;
-        String url = "jdbc:mysql://localhost:3306/yuda";
+        String url = "jdbc:mysql://localhost:3306/perpus_digi";
         String user = "root";
         String password = "";
         try {

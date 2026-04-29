@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Apr 30, 2026 at 03:51 AM
+-- Generation Time: Apr 29, 2026 at 01:53 PM
 -- Server version: 8.0.30
--- PHP Version: 8.1.10
+-- PHP Version: 8.2.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,11 +28,18 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `buku` (
-  `id_buku` int NOT NULL,
+  `id_buku` varchar(5) NOT NULL,
   `nama_buku` varchar(20) NOT NULL,
-  `genre` varchar(20) NOT NULL,
+  `genre` varchar(35) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `penulis` varchar(30) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `buku`
+--
+
+INSERT INTO `buku` (`id_buku`, `nama_buku`, `genre`, `penulis`) VALUES
+('B0001', 'Tentang Kamu', 'Aksi, Romantis', 'Tere Liye');
 
 -- --------------------------------------------------------
 
@@ -70,16 +77,6 @@ ALTER TABLE `buku`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`nisn`);
-
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `buku`
---
-ALTER TABLE `buku`
-  MODIFY `id_buku` int NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

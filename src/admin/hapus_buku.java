@@ -4,7 +4,8 @@
  * and open the template in the editor.
  */
 package admin;
-
+import java.sql.*;
+import javax.swing.*;
 /**
  *
  * @author RPL
@@ -27,21 +28,223 @@ public class hapus_buku extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        txtid = new javax.swing.JTextField();
+        btnkeluar = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        btncari = new javax.swing.JButton();
+        txtbuku = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        txtgenre = new javax.swing.JTextField();
+        txtpenulis = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        btnbatal = new javax.swing.JButton();
+        btnhapus = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        btnkeluar.setText("KELUAR");
+        btnkeluar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnkeluarActionPerformed(evt);
+            }
+        });
+
+        jLabel2.setText("ID BUKU");
+
+        btncari.setText("CARI");
+        btncari.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btncariActionPerformed(evt);
+            }
+        });
+
+        jLabel3.setText("NAMA BUKU");
+
+        jLabel4.setText("GENRE");
+
+        jLabel5.setText("PENULIS");
+
+        btnbatal.setText("BATAL");
+        btnbatal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnbatalActionPerformed(evt);
+            }
+        });
+
+        btnhapus.setText("HAPUS");
+        btnhapus.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnhapusActionPerformed(evt);
+            }
+        });
+
+        jLabel1.setText("HAPUS BUKU PERPUSTAKAAN");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(63, 63, 63)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                                .addComponent(jLabel3)
+                                                .addGap(75, 75, 75))
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addComponent(jLabel4)
+                                                .addGap(75, 75, 75)))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(jLabel5)
+                                            .addGap(75, 75, 75)))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel2)
+                                        .addGap(93, 93, 93))))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(btnkeluar)
+                                .addGap(46, 46, 46)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtid, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(31, 31, 31)
+                                .addComponent(btncari))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnbatal)
+                                .addGap(62, 62, 62)
+                                .addComponent(btnhapus))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                .addComponent(txtpenulis, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 172, Short.MAX_VALUE)
+                                .addComponent(txtgenre, javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(txtbuku, javax.swing.GroupLayout.Alignment.LEADING))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(145, 145, 145)
+                        .addComponent(jLabel1)))
+                .addContainerGap(75, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jLabel1)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtid, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2)
+                    .addComponent(btncari))
+                .addGap(21, 21, 21)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtbuku, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtgenre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtpenulis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addGap(56, 56, 56)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnbatal)
+                    .addComponent(btnkeluar)
+                    .addComponent(btnhapus))
+                .addContainerGap(106, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnkeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnkeluarActionPerformed
+        new menu_admin().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnkeluarActionPerformed
+
+    private void btncariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncariActionPerformed
+        String user = "root";
+        String pwd = "";
+        String host = "localhost:3306";
+        String db = "kampus";
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            String urlValue = "jdbc:mysql://" +host+ "/"+db+"?user="+user+"&"+"&password="+pwd;
+            Connection conn = DriverManager.getConnection(urlValue);
+
+            String sql = "SELECT * FROM mahasiswa WHERE nim=?";
+            PreparedStatement pStatement = conn.prepareCall(sql);
+            pStatement.setString(1, txtid.getText());
+
+            ResultSet resultSet = pStatement.executeQuery();
+
+            if (resultSet.next()) {
+                // Isi textfield dengan data dari database
+                txtbuku.setText(resultSet.getString("nim"));
+                txtgenre.setText(resultSet.getString("nama"));
+                txtpenulis.setText(resultSet.getString("nilai"));
+                JOptionPane.showMessageDialog(this, "Pencarian Berhasil","Informasi",JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Pencarian Gagal", "informasi", JOptionPane.INFORMATION_MESSAGE);
+            }
+
+            pStatement.close();
+            conn.close();
+            txtid.setText("");
+        } catch (ClassNotFoundException e) {
+            System.out.println("JDBC tidak ditemukan" + e);
+        } catch (SQLException e){
+            System.out.println("Koneksi gagal" + e);
+        }
+    }//GEN-LAST:event_btncariActionPerformed
+
+    private void btnbatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnbatalActionPerformed
+        txtbuku.setText("");
+        txtgenre.setText("");
+        txtpenulis.setText("");
+    }//GEN-LAST:event_btnbatalActionPerformed
+
+    private void btnhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnhapusActionPerformed
+        String user = "root";
+        String pwd = "";
+        String host = "localhost:3306";
+        String db = "perpus_digi";
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            String urlValue = "jdbc:mysql://" +host+ "/"+db+"?user="+user+"&"+"&password="+pwd;
+
+            Connection conn = DriverManager.getConnection(urlValue);
+            String delete = "DELETE FROM buku WHERE id_buku=?";
+
+            PreparedStatement preparedStatement = conn.prepareCall(delete);
+            preparedStatement.setString(1 , txtbuku.getText());
+
+            if (preparedStatement.executeUpdate()>0){
+                JOptionPane.showMessageDialog(this, "Hapus Data Berhasil", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+            }else {
+                JOptionPane.showMessageDialog(this, "Hapus Data Gagal", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+            }
+
+            preparedStatement.close();
+            conn.close();
+
+            txtbuku.setText("");
+            txtgenre.setText("");
+            txtpenulis.setText("");
+        }
+        catch (SQLException e){
+            System.out.println("Koneksi Gagal"+ e);
+        } catch (ClassNotFoundException e) {
+            System.out.println("JDBC Tidak Ditemukan");
+        }
+    }//GEN-LAST:event_btnhapusActionPerformed
 
     /**
      * @param args the command line arguments
@@ -79,5 +282,18 @@ public class hapus_buku extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnbatal;
+    private javax.swing.JButton btncari;
+    private javax.swing.JButton btnhapus;
+    private javax.swing.JButton btnkeluar;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JTextField txtbuku;
+    private javax.swing.JTextField txtgenre;
+    private javax.swing.JTextField txtid;
+    private javax.swing.JTextField txtpenulis;
     // End of variables declaration//GEN-END:variables
 }
